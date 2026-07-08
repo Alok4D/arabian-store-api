@@ -1,11 +1,9 @@
-import express, { Request, Response, NextFunction } from 'express';
+import 'dotenv/config';
+import express, { type Request, type Response, type NextFunction } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import dotenv from 'dotenv';
-import orderRoutes from './routes/orderRoutes';
-
-dotenv.config();
+import orderRoutes from './routes/orderRoutes.js';
 
 const app = express();
 const port = process.env.PORT || 5000;

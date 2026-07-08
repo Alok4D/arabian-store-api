@@ -1,22 +1,28 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({
+  datasourceUrl: process.env.DATABASE_URL,
+});
 
 // Zod schema for validation
 const orderSchema = z.object({
   customerName: z.string().min(2, "Name is too short"),
   phoneNumber: z.string().min(11, "Valid phone number is required"),
+  whatsappNumber: z.string().optional(),
+  district: z.string().optional(),
   fullAddress: z.string().min(5, "Address is required"),
-  packageType: z.enum(['1kg', '2kg', '3kg', '5kg']),
+  packageType: z.enum(['1kg', '2kg', '3kg', 'combo1', 'combo2']),
+  paymentMethod: z.enum(['COD', 'BKASH']).default('COD'),
 });
 
 const pricingMap: Record<string, number> = {
-  '1kg': 1650,
-  '2kg': 3200,
-  '3kg': 4500,
-  '5kg': 7500,
+  '1kg': 1190 + 130,
+  '2kg': 2290 + 130,
+  '3kg': 3300 + 130,
+  'combo1': 1790 + 130,
+  'combo2': 2190 + 130,
 };
 
 export const createOrder = async (req: Request, res: Response): Promise<void> => {
@@ -31,8 +37,11 @@ export const createOrder = async (req: Request, res: Response): Promise<void> =>
       data: {
         customerName: validatedData.customerName,
         phoneNumber: validatedData.phoneNumber,
+        whatsappNumber: validatedData.whatsappNumber,
+        district: validatedData.district,
         fullAddress: validatedData.fullAddress,
         packageType: validatedData.packageType,
+        paymentMethod: validatedData.paymentMethod,
         totalAmount,
         status: 'PENDING',
       },

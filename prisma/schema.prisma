@@ -7,15 +7,17 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model Order {
   id              String   @id @default(uuid())
   customerName    String
   phoneNumber     String
+  whatsappNumber  String?
+  district        String?
   fullAddress     String
-  packageType     String   // e.g., '1kg', '2kg', '3kg', '5kg'
+  packageType     String
+  paymentMethod   String   @default("COD") // COD or BKASH
   totalAmount     Int
   status          String   @default("PENDING") // PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED
   createdAt       DateTime @default(now())
