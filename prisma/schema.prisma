@@ -17,6 +17,7 @@ model Order {
   district        String?
   fullAddress     String
   packageType     String
+  quantity        Int      @default(1)
   paymentMethod   String   @default("COD") // COD or BKASH
   totalAmount     Int
   status          String   @default("PENDING") // PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED

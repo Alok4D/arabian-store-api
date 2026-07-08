@@ -1,7 +1,8 @@
 export const pricingMap: Record<string, number> = {
-  '1kg': 1190 + 130,
-  '2kg': 2290 + 130,
-  '3kg': 3300 + 130,
-  'combo1': 1790 + 130,
-  'combo2': 2190 + 130,
+  '1kg': 1650,
+  '2kg': 3200,
+  '3kg': 4500,
+  '5kg': 7500,
+  'combo1': 1790,
+  'combo2': 2190,
 };
